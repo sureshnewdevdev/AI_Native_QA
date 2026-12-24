@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SmartCart | Login Demo</title>
+<style>
+:root{color-scheme:light;font-family:Segoe UI,Arial,sans-serif;color:#14283b;background:#eef3f7}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px}
+main{width:min(100%,890px);display:grid;grid-template-columns:1fr 1fr;overflow:hidden;background:#fff;border-radius:20px;box-shadow:0 20px 64px #16334f22}
+aside{background:linear-gradient(145deg,#0c3547,#11675f);color:#fff;padding:48px 36px;display:flex;flex-direction:column;justify-content:center}
+.brand{font-weight:700;font-size:24px;letter-spacing:-.5px;margin-bottom:38px}
+aside h1{font-size:34px;line-height:1.2;margin:0 0 14px}aside p{line-height:1.6;color:#e0f3ee}
+.demo{margin-top:22px;background:#ffffff15;border:1px solid #ffffff30;border-radius:12px;padding:18px;font-size:14px;line-height:1.8}
+.demo strong{display:block;margin-bottom:4px;color:#fff}
+section{padding:48px 36px}h2{font-size:28px;margin:0 0 8px}.intro{color:#526678;margin:0 0 26px;line-height:1.5}
+label{display:block;font-weight:600;margin:0 0 8px}input{display:block;width:100%;padding:13px;border:1px solid #b7c5d2;border-radius:8px;font:inherit;margin-bottom:20px}
+input:focus{outline:3px solid #168f7d33;border-color:#168f7d}button{font:inherit;font-weight:600;cursor:pointer;border-radius:8px;padding:13px 16px;width:100%;border:1px solid transparent}
+#loginButton{background:#11675f;color:#fff}#resetButton{background:#fff;color:#30536a;border-color:#c8d3dd;margin-top:10px}
+#message{margin:20px 0 0;padding:12px;border-radius:8px;line-height:1.5;font-weight:600}
+#message[hidden]{display:none}#message.error{background:#fef0ee;color:#9b2921}#message.success{background:#e2f5e8;color:#14633c}
+small{display:block;color:#63788a;margin-top:20px;line-height:1.5}
+@media(max-width:650px){main{grid-template-columns:1fr}aside,section{padding:28px}.brand{margin-bottom:20px}aside h1{font-size:27px}}
+</style>
+</head>
+<body>
+<main>
+<aside>
+<div class="brand">SmartCart</div>
+<h1>Employee portal</h1>
+<p>Sign in to access the SmartCart training portal.</p>
+<div class="demo"><strong>Demo credentials</strong>Username: <code>admin</code><br>Password: <code>SmartCart@123</code></div>
+</aside>
+<section>
+<h2>Sign in</h2>
+<p class="intro">Enter your username and password.</p>
+<form id="loginForm" novalidate>
+<label for="username">Username</label>
+<input id="username" name="username" type="text" placeholder="Enter username" autocomplete="username" aria-required="true">
+<label for="password">Password</label>
+<input id="password" name="password" type="password" placeholder="Enter password" autocomplete="current-password" aria-required="true">
+<button id="loginButton" type="submit">Sign in</button>
+<button id="resetButton" type="reset">Clear</button>
+<div id="message" role="status" aria-live="polite" hidden></div>
+</form>
+<small>Training application only. Credentials are simulated in the browser; no real authentication or server is used.</small>
+</section>
+</main>
+<script>
+const form = document.getElementById('loginForm');
+const username = document.getElementById('username');
+const password = document.getElementById('password');
+const message = document.getElementById('message');
+function showMessage(text, status) {
+    message.textContent = text;
+    message.className = status;
+    message.hidden = false;
+}
+form.addEventListener('submit', function(event) {
+    event.preventDefault();
+    const user = username.value.trim();
+    const pass = password.value;
+    if (!user || !pass) {
+        showMessage('Username and password are required.', 'error');
+    } else if (user === 'admin' && pass === 'SmartCart@123') {
+        showMessage('Login successful! Welcome, admin.', 'success');
+    } else {
+        showMessage('Invalid username or password.', 'error');
+    }
+});
+form.addEventListener('reset', function() {
+    message.textContent = '';
+    message.className = '';
+    message.hidden = true;
+});
+</script>
+</body>
+</html>
