@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartCart | Order Booking</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#18302e;background:#f2f5f2;font:15px/1.5 system-ui,"Segoe UI",sans-serif}header{background:#173b34;color:#fff;padding:20px max(24px,calc((100vw - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{font-size:23px;font-weight:750;letter-spacing:-.7px}.brand span{color:#aee5b5}header small{color:#c7dfd2}main{max-width:1120px;margin:auto;padding:40px 20px}.intro{margin:0 0 24px}h1{font-size:clamp(27px,4vw,38px);letter-spacing:-1.2px;line-height:1.2;margin:0 0 8px}p{margin:0 0 12px;color:#5c6d65}h2{font-size:19px;margin:0 0 18px}.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:start}.panel{border:1px solid #dae3dc;border-radius:16px;background:#fff;padding:26px;box-shadow:0 4px 24px #1e40330a}.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}.wide{grid-column:1/-1}label,legend{font-weight:600;font-size:14px}input:not([type=radio]):not([type=checkbox]),select{display:block;width:100%;font:inherit;color:#173b34;border:1px solid #bacac1;border-radius:8px;padding:11px 12px;background:#fff;margin-top:6px;min-height:45px}input:focus,select:focus,button:focus-visible{outline:3px solid #96cbab;outline-offset:2px}fieldset{border:0;padding:0;margin:0}legend{margin-bottom:8px}.choices{display:flex;flex-wrap:wrap;gap:8px}.choice{display:flex;align-items:center;border:1px solid #ccd9ce;border-radius:8px;padding:9px 12px;font-weight:500;gap:6px}input[type=radio],input[type=checkbox]{accent-color:#25684e}.terms{display:flex;gap:8px;align-items:center;font-weight:500}.actions{display:flex;gap:10px;margin-top:22px}button{font:inherit;font-weight:650;border:0;border-radius:8px;padding:12px 17px;cursor:pointer;background:#235f47;color:white}button:hover{background:#174b36}button.secondary{border:1px solid #c3d2c8;background:white;color:#25513c}.message{padding:12px 14px;border-radius:8px;margin-top:16px;font-weight:600;display:none}.error{display:block;background:#fce8e7;color:#9e2828;border:1px solid #f3beb9}.success{display:block;background:#e5f5e9;color:#195d38;border:1px solid #a9d8b5}.summary-row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #e9eee9}.summary-row span:first-child{color:#65756b}.total{display:flex;justify-content:space-between;gap:8px;padding:19px 0;font-size:23px;font-weight:750}.product-tag{background:#e9f3e9;color:#2d6646;padding:12px;border-radius:8px;margin-bottom:12px;font-weight:600}.hint{font-size:13px;margin:10px 0 0;color:#607267}.receipt{margin-top:20px}.receipt[hidden]{display:none}table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}th,td{padding:10px 6px;border-bottom:1px solid #e5ece7;text-align:left;overflow-wrap:anywhere}th{color:#5d7166;font-weight:650}tfoot{font-weight:700}footer{max-width:1120px;padding:0 20px 28px;margin:auto;color:#687b6d;font-size:13px}@media(max-width:750px){header{padding:16px 20px}header small{display:none}main{padding-top:24px}.layout{grid-template-columns:1fr}.panel{padding:18px}.fields{grid-template-columns:1fr}.actions{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><div class="brand">Smart<span>Cart</span></div><small>Order booking · Training environment</small></header>
+<main>
+<div class="intro"><h1>Place an order</h1><p>Enter customer details, choose a product and confirm your order.</p></div>
+<div class="layout">
+<section class="panel" aria-labelledby="formTitle">
+<h2 id="formTitle">Order details</h2>
+<form id="orderForm" novalidate>
+<div class="fields">
+<div><label for="customerName">Customer name</label><input id="customerName" name="customerName" type="text" placeholder="e.g. Ananya Sharma" autocomplete="off"></div>
+<div><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="customer@example.com" autocomplete="off"></div>
+<div><label for="product">Product</label><select id="product" name="product"><option value="">Select a product</option><option value="mouse">Wireless Mouse — ₹500</option><option value="keyboard">Keyboard — ₹1,000</option><option value="headset">Headset — ₹1,500</option></select></div>
+<div><label for="quantity">Quantity (1–10)</label><input id="quantity" name="quantity" type="number" min="1" max="10" step="1" value="1"></div>
+<div class="wide"><fieldset><legend>Delivery method</legend><div class="choices"><label class="choice"><input type="radio" name="delivery" id="standard" value="standard" checked> Standard — free</label><label class="choice"><input type="radio" name="delivery" id="express" value="express"> Express — ₹100</label></div></fieldset></div>
+<div class="wide"><label for="coupon">Coupon code (optional)</label><input id="coupon" name="coupon" type="text" placeholder="Enter coupon"><p class="hint">Use <strong>SMART10</strong> for 10% off the product subtotal.</p></div>
+<div class="wide"><label class="terms"><input id="terms" name="terms" type="checkbox"> I accept the order terms.</label></div>
+</div>
+<div class="actions"><button type="submit" id="placeOrder">Place order</button><button type="reset" class="secondary" id="resetForm">Reset</button></div>
+<div id="message" class="message" role="status" aria-live="polite"></div>
+</form>
+</section>
+<aside>
+<section class="panel" aria-labelledby="summaryTitle">
+<h2 id="summaryTitle">Order summary</h2>
+<div class="product-tag" id="selectedProduct">No product selected</div>
+<div class="summary-row"><span>Unit price</span><strong id="unitPrice">₹0</strong></div>
+<div class="summary-row"><span>Subtotal</span><strong id="subtotal">₹0</strong></div>
+<div class="summary-row"><span>Discount</span><strong id="discount">₹0</strong></div>
+<div class="summary-row"><span>Delivery</span><strong id="deliveryCharge">₹0</strong></div>
+<div class="total"><span>Total</span><span id="total">₹0</span></div>
+<p class="hint">Prices are fixed demo values. No payment is collected.</p>
+</section>
+<section id="receipt" class="panel receipt" hidden aria-labelledby="receiptTitle">
+<h2 id="receiptTitle">Order confirmation</h2>
+<div class="summary-row"><span>Order ID</span><strong id="orderId"></strong></div>
+<div class="summary-row"><span>Customer</span><strong id="confirmedCustomer"></strong></div>
+<table><thead><tr><th>Product</th><th>Qty</th><th>Total</th></tr></thead><tbody><tr><td id="confirmedProduct"></td><td id="confirmedQuantity"></td><td id="confirmedTotal"></td></tr></tbody></table>
+</section>
+</aside>
+</div>
+</main>
+<footer>SmartCart is a local training application. Orders exist only in this browser session.</footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const products={mouse:{name:"Wireless Mouse",price:500},keyboard:{name:"Keyboard",price:1000},headset:{name:"Headset",price:1500}};
+let sequence=0;
+const money=n=>"₹"+String(n);
+function getOrder(){
+  const product=products[$("product").value];
+  const qty=Number($("quantity").value);
+  const validQty=Number.isInteger(qty)&&qty>=1&&qty<=10;
+  const subtotal=product&&validQty?product.price*qty:0;
+  const coupon=$("coupon").value.trim().toUpperCase();
+  const discount=coupon==="SMART10"?subtotal/10:0;
+  const delivery=product&&validQty&&$("express").checked?100:0;
+  return {product,qty,validQty,subtotal,coupon,discount,delivery,total:subtotal-discount+delivery};
+}
+function render(){
+ const o=getOrder();
+ $("selectedProduct").textContent=o.product?o.product.name:"No product selected";
+ $("unitPrice").textContent=money(o.product?o.product.price:0);
+ $("subtotal").textContent=money(o.subtotal);
+ $("discount").textContent=money(o.discount);
+ $("deliveryCharge").textContent=money(o.delivery);
+ $("total").textContent=money(o.total);
+}
+function clearMessage(){ $("message").textContent="";$("message").className="message";$("receipt").hidden=true;}
+function showMessage(text,ok){$("message").textContent=text;$("message").className="message "+(ok?"success":"error");}
+$("orderForm").addEventListener("input",()=>{clearMessage();render();});
+$("orderForm").addEventListener("change",()=>{clearMessage();render();});
+$("orderForm").addEventListener("submit",e=>{
+ e.preventDefault();clearMessage();render();
+ const o=getOrder(),name=$("customerName").value.trim(),email=$("email").value.trim();
+ if(!name)return showMessage("Customer name is required.",false);
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return showMessage("Enter a valid email address.",false);
+ if(!o.product)return showMessage("Select a product.",false);
+ if(!o.validQty)return showMessage("Quantity must be a whole number from 1 to 10.",false);
+ if(o.coupon&&o.coupon!=="SMART10")return showMessage("Invalid coupon code.",false);
+ if(!$("terms").checked)return showMessage("Accept the order terms.",false);
+ sequence++;
+ $("orderId").textContent="SC-"+String(sequence).padStart(4,"0");
+ $("confirmedCustomer").textContent=name;
+ $("confirmedProduct").textContent=o.product.name;
+ $("confirmedQuantity").textContent=String(o.qty);
+ $("confirmedTotal").textContent=money(o.total);
+ $("receipt").hidden=false;
+ showMessage("Order placed successfully.",true);
+});
+$("orderForm").addEventListener("reset",e=>{
+ e.preventDefault();
+ $("customerName").value="";$("email").value="";$("product").value="";$("quantity").value="1";
+ $("standard").checked=true;$("express").checked=false;$("coupon").value="";$("terms").checked=false;
+ clearMessage();render();
+});
+render();
+</script>
+</body>
+</html>
